@@ -1,13 +1,20 @@
-const BASE = "http://127.0.0.1:8000/api";
+// src/api.js
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"; // ローカル fallback
 
 export async function getSymbols() {
-  const r = await fetch(`${BASE}/symbols`, { cache: "no-store" });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.json();
+  const res = await fetch(`${API_BASE}/api/symbols`);
+  if (!res.ok) {
+    console.error("getSymbols error", res.status, res.statusText);
+    throw new Error("getSymbols failed");
+  }
+  return res.json();
 }
 
 export async function getRates(base) {
-  const r = await fetch(`${BASE}/rates?base=${encodeURIComponent(base)}`, { cache: "no-store" });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.json();
+  const res = await fetch(`${API_BASE}/api/rates?base=${base}`);
+  if (!res.ok) {
+    console.error("getRates error", res.status, res.statusText);
+    throw new Error("getRates failed");
+  }
+  return res.json();
 }
